@@ -1,0 +1,25 @@
+package ru.ut.testtask.feature.cities.data.datasource
+
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.request.get
+import io.ktor.client.request.parameter
+import ru.ut.testtask.feature.cities.data.dto.CityDto
+
+internal class CitiesApiImpl(
+    private val client: HttpClient
+) : CitiesApi {
+
+    override suspend fun getCities(
+        query: String,
+        page: Int,
+        limit: Int
+    ): List<CityDto> =
+        client
+            .get("cities") {
+                parameter("query", query)
+                parameter("page", page)
+                parameter("limit", limit)
+            }
+            .body()
+}

@@ -1,0 +1,20 @@
+package ru.ut.testtask
+
+import android.app.Application
+import org.koin.core.context.startKoin
+import ru.ut.testtask.core.di.KtorModule
+import ru.ut.testtask.feature.cities.di.CitiesModule
+
+class App : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+
+        startKoin {
+            modules(
+                KtorModule,
+                CitiesModule,
+            )
+        }
+    }
+}

@@ -1,4 +1,4 @@
-package ru.ut.testtask.ui.theme
+package ru.ut.testtask.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
