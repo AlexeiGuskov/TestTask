@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">TestTask</string>
     <string name="input_city_name">Введите название города</string>
+    <string name="no_internet_connection_title"><![CDATA[Нет подключения к интернету]]></string>
+    <string name="no_internet_connection_description"><![CDATA[Проверьте соединение и попробуйте снова. Без интернета данные не загрузятся]]></string>
+    <string name="retry_title">Попробовать снова</string>
+    <string name="something_wrong_title">Что то пошло не так</string>
+    <string name="cities_empty_title">Города не найдены</string>
+    <string name="cities_empty_description">Попробуйте изменить запрос</string>
 </resources>

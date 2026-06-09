@@ -3,6 +3,7 @@ package ru.ut.testtask.feature.cities.presentation.paging
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import kotlin.coroutines.cancellation.CancellationException
+import ru.ut.testtask.core.utils.handleNetworkException
 import ru.ut.testtask.feature.cities.domain.repository.CitiesRepository
 import ru.ut.testtask.feature.cities.presentation.converter.CityUiConverter
 import ru.ut.testtask.feature.cities.presentation.model.CityUiModel
@@ -19,11 +20,13 @@ internal class CitiesPagingSource(
         try {
             val page = params.key ?: 1
 
-            val citiesResult = repository.getCities(
-                query = query,
-                page = page,
-                limit = params.loadSize
-            )
+            val citiesResult = handleNetworkException {
+                repository.getCities(
+                    query = query,
+                    page = page,
+                    limit = params.loadSize,
+                )
+            }
 
             val loadedItems = params.loadSize * page
             val hasNextPage = loadedItems < citiesResult.total

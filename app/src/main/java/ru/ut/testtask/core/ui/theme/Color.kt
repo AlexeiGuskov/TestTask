@@ -26,6 +26,8 @@ data class AppColors(
     val pinIcon: Color,
 
     val white: Color,
+
+    val shimmer: Color,
 )
 
 val appColors = AppColors(
@@ -45,4 +47,6 @@ val appColors = AppColors(
     pinIcon = Color(0xFF777381),
 
     white = Color(0xFFFFFFFF),
+
+    shimmer = Color(0xFFA5A2AB),
 )
