@@ -1,6 +1,6 @@
 package ru.ut.testtask.feature.cities.data.datasource
 
-import ru.ut.testtask.feature.cities.data.dto.CityDto
+import ru.ut.testtask.feature.cities.data.dto.CitiesResultDto
 
 internal interface CitiesApi {
 
@@ -8,5 +8,5 @@ internal interface CitiesApi {
         query: String,
         page: Int,
         limit: Int
-    ): List<CityDto>
+    ): CitiesResultDto
 }

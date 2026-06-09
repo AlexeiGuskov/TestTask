@@ -1,6 +1,6 @@
 package ru.ut.testtask.feature.cities.domain.repository
 
-import ru.ut.testtask.feature.cities.domain.model.City
+import ru.ut.testtask.feature.cities.domain.model.CitiesResult
 
 internal interface CitiesRepository {
 
@@ -8,5 +8,5 @@ internal interface CitiesRepository {
         query: String,
         page: Int,
         limit: Int
-    ): List<City>
+    ): CitiesResult
 }
