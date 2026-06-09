@@ -6,6 +6,8 @@ import ru.ut.testtask.feature.cities.data.converter.CitiesResultDtoConverter
 import ru.ut.testtask.feature.cities.data.converter.CityDtoConverter
 import ru.ut.testtask.feature.cities.data.datasource.CitiesApi
 import ru.ut.testtask.feature.cities.data.datasource.CitiesApiImpl
+import ru.ut.testtask.feature.cities.data.datasource.GeocoderSource
+import ru.ut.testtask.feature.cities.data.datasource.GeocoderSourceImpl
 import ru.ut.testtask.feature.cities.data.repository.CitiesRepositoryImpl
 import ru.ut.testtask.feature.cities.domain.repository.CitiesRepository
 import ru.ut.testtask.feature.cities.presentation.CitiesViewModel
@@ -34,14 +36,20 @@ val CitiesModule = module {
     single<CitiesRepository> {
         CitiesRepositoryImpl(
             api = get(),
+            geocoder = get(),
             cityResultConverter = get(),
+            cityConverter = get(),
+        )
+    }
+
+    single<GeocoderSource> {
+        GeocoderSourceImpl(
+            context = get(),
         )
     }
 
     single {
-        CitiesResultDtoConverter(
-            cityConverter = get(),
-        )
+        CitiesResultDtoConverter()
     }
 
     single {

@@ -1,6 +1,7 @@
 package ru.ut.testtask
 
 import android.app.Application
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 import ru.ut.testtask.core.di.KtorModule
 import ru.ut.testtask.feature.cities.di.CitiesModule
@@ -11,6 +12,7 @@ class App : Application() {
         super.onCreate()
 
         startKoin {
+            androidContext(this@App)
             modules(
                 KtorModule,
                 CitiesModule,
