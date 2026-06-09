@@ -5,15 +5,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.paging.LoadState
@@ -22,6 +29,9 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import org.koin.androidx.compose.koinViewModel
 import org.orbitmvi.orbit.compose.collectAsState
+import ru.ut.testtask.R
+import ru.ut.testtask.core.ui.component.AppSearchField
+import ru.ut.testtask.feature.cities.presentation.component.CityItem
 import ru.ut.testtask.feature.cities.presentation.model.CitiesUiState
 import ru.ut.testtask.feature.cities.presentation.model.CityUiModel
 
@@ -42,28 +52,60 @@ fun CitiesScreen(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CitiesScreenContent(
+private fun CitiesScreenContent(
     state: CitiesUiState,
     cities: LazyPagingItems<CityUiModel>,
     onQueryChanged: (String) -> Unit,
     onCityClick: (CityUiModel) -> Unit
 ) {
-    Column {
+    Scaffold(
+        topBar = {
+            Text(
+                text = "Список городов",
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(
+                        top = 12.dp,
+                        bottom = 16.dp,
+                        start = 16.dp,
+                        end = 16.dp,
+                    )
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .padding(
+                    horizontal = 16.dp,
+                )
+                .fillMaxSize(),
+        ) {
 
-        OutlinedTextField(
-            value = state.query,
-            onValueChange = onQueryChanged,
-            placeholder = {
-                Text("Введите город")
-            },
-            modifier = Modifier.fillMaxWidth()
-        )
+            AppSearchField(
+                value = state.query,
+                onValueChange = onQueryChanged,
+                trailingIcon = {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_basic_outlined_search),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                    )
+                },
+                modifier = Modifier
+                    .fillMaxWidth(),
+            )
 
-        CitiesContent(
-            cities = cities,
-            onCityClick = onCityClick
-        )
+            CitiesContent(
+                cities = cities,
+                onCityClick = onCityClick,
+            )
+        }
     }
 }
 
@@ -98,7 +140,7 @@ private fun CitiesContent(
 }
 
 @Composable
-fun ErrorScreen(onRetry: () -> Unit) {
+private fun ErrorScreen(onRetry: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -109,7 +151,7 @@ fun ErrorScreen(onRetry: () -> Unit) {
 }
 
 @Composable
-fun FullScreenLoader() {
+private fun FullScreenLoader() {
     Box(
         modifier = Modifier
             .fillMaxSize(),
@@ -124,7 +166,7 @@ fun FullScreenLoader() {
 }
 
 @Composable
-fun CitiesList(cities: LazyPagingItems<CityUiModel>, onCityClick: (CityUiModel) -> Unit) {
+private fun CitiesList(cities: LazyPagingItems<CityUiModel>, onCityClick: (CityUiModel) -> Unit) {
     LazyColumn {
 
         items(
@@ -139,7 +181,10 @@ fun CitiesList(cities: LazyPagingItems<CityUiModel>, onCityClick: (CityUiModel) 
 
             city?.let {
 
-                Text(city.name)
+                CityItem(
+                    city = city,
+                    onClick = onCityClick,
+                )
 
             }
         }

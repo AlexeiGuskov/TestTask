@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">TestTask</string>
+    <string name="input_city_name">Введите название города</string>
 </resources>

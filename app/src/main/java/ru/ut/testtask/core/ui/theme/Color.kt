@@ -1,11 +1,48 @@
 package ru.ut.testtask.core.ui.theme
 
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+internal val LocalColors = staticCompositionLocalOf<AppColors> {
+    error("No colors provided")
+}
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+@Immutable
+data class AppColors(
+    val primary: Color,
+    val primaryPressed: Color,
+
+    val background: Color,
+
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val textHint: Color,
+
+    val inputBackground: Color,
+
+    val divider: Color,
+
+    val pinIcon: Color,
+
+    val white: Color,
+)
+
+val appColors = AppColors(
+    primary = Color(0xFF804AFF),
+    primaryPressed = Color(0xFF683BD3),
+
+    background = Color(0xFFFFFFFF),
+
+    textPrimary = Color(0xFF25222B),
+    textSecondary = Color(0xFF777381),
+    textHint = Color(0xFFA5A2AB),
+
+    inputBackground = Color(0xFFF6F6F7),
+
+    divider = Color(0xFFF0EEF3),
+
+    pinIcon = Color(0xFF777381),
+
+    white = Color(0xFFFFFFFF),
+)

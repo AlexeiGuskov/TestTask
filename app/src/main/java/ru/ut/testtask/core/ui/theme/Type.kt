@@ -1,34 +1,72 @@
 package ru.ut.testtask.core.ui.theme
 
-import androidx.compose.material3.Typography
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Set of Material typography styles to start with
-val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
+internal val LocalTypography = staticCompositionLocalOf<AppTypography> {
+    error("No typography provided")
+}
+
+@Immutable
+data class AppTypography(
+
+    val screenTitle: TextStyle,
+
+    val input: TextStyle,
+    val inputHint: TextStyle,
+
+    val button: TextStyle,
+
+    val body: TextStyle,
+
+    val label: TextStyle,
+)
+
+val appTypography = AppTypography(
+
+    screenTitle = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = 20.sp,
         lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
+        color = Color(0xFF25222B)
     ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
+
+    input = TextStyle(
         fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
+        color = Color(0xFF25222B)
+    ),
+
+    inputHint = TextStyle(
+        fontWeight = FontWeight.Medium,
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
+        color = Color(0xFFA5A2AB)
+    ),
+
+    button = TextStyle(
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
+        color = Color.White
+    ),
+
+    body = TextStyle(
+        fontWeight = FontWeight.Medium,
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
+        color = Color(0xFF25222B)
+    ),
+
+    label = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
+        color = Color(0xFF25222B)
+    ),
 )

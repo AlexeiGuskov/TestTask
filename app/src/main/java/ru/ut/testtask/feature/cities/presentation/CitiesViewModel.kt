@@ -19,8 +19,7 @@ internal class CitiesViewModel(
 ) : ViewModel(),
     ContainerHost<CitiesUiState, Nothing> {
 
-    override val container: Container<CitiesUiState, Nothing>
-        get() = container(CitiesUiState())
+    override val container: Container<CitiesUiState, Nothing> = container(CitiesUiState())
 
     val pagingData = container
         .stateFlow
