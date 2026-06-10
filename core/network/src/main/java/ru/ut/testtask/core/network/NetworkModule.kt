@@ -12,10 +12,12 @@ import io.ktor.client.plugins.logging.SIMPLE
 import io.ktor.client.request.header
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
+import ru.ut.testtask.core.network.utils.NetworkManager
 
 @Suppress("MagicNumber")
-val KtorModule = module {
+val NetworkModule = module {
     single<HttpClient> {
         HttpClient(OkHttp) {
             install(Logging) {
@@ -43,5 +45,11 @@ val KtorModule = module {
 
             expectSuccess = true
         }
+    }
+
+    single {
+        NetworkManager(
+            context = androidContext(),
+        )
     }
 }

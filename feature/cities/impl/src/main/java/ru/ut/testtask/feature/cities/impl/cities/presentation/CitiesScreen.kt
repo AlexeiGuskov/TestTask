@@ -33,11 +33,11 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import org.koin.androidx.compose.koinViewModel
 import org.orbitmvi.orbit.compose.collectAsState
-import ru.ut.testtask.feature.cities.impl.R
+import ru.ut.testtask.core.network.utils.isNetworkException
 import ru.ut.testtask.core.ui.component.AppButton
 import ru.ut.testtask.core.ui.component.AppSearchField
 import ru.ut.testtask.core.ui.theme.AppTheme
-import ru.ut.testtask.core.network.utils.isNetworkException
+import ru.ut.testtask.feature.cities.impl.R
 import ru.ut.testtask.feature.cities.impl.cities.presentation.component.CityItem
 import ru.ut.testtask.feature.cities.impl.cities.presentation.component.CityItemSkeleton
 import ru.ut.testtask.feature.cities.impl.cities.presentation.model.CitiesUiState
@@ -101,23 +101,25 @@ private fun CitiesScreenContent(
                 .fillMaxSize(),
         ) {
 
-            AppSearchField(
-                value = state.query,
-                onValueChange = onQueryChanged,
-                hint = stringResource(R.string.input_city_name),
-                trailingIcon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_basic_outlined_search),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                },
-                modifier = Modifier
-                    .padding(
-                        horizontal = 16.dp,
-                    )
-                    .fillMaxWidth(),
-            )
+            if (cities.loadState.refresh !is LoadState.Error) {
+                AppSearchField(
+                    value = state.query,
+                    onValueChange = onQueryChanged,
+                    hint = stringResource(R.string.input_city_name),
+                    trailingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_basic_outlined_search),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    },
+                    modifier = Modifier
+                        .padding(
+                            horizontal = 16.dp,
+                        )
+                        .fillMaxWidth(),
+                )
+            }
 
             CitiesContent(
                 cities = cities,

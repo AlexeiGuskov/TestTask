@@ -3,12 +3,15 @@ package ru.ut.testtask.feature.cities.impl.cities.presentation.paging
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import kotlin.coroutines.cancellation.CancellationException
+import ru.ut.testtask.core.network.utils.NetworkException
+import ru.ut.testtask.core.network.utils.NetworkManager
 import ru.ut.testtask.core.network.utils.handleNetworkException
 import ru.ut.testtask.feature.cities.impl.cities.domain.repository.CitiesRepository
 import ru.ut.testtask.feature.cities.impl.cities.presentation.converter.CityUiConverter
 import ru.ut.testtask.feature.cities.impl.cities.presentation.model.CityUiModel
 
 internal class CitiesPagingSource(
+    private val networkManager: NetworkManager,
     private val repository: CitiesRepository,
     private val cityUiConverter: CityUiConverter,
     private val query: String
@@ -16,8 +19,12 @@ internal class CitiesPagingSource(
 
     override suspend fun load(
         params: LoadParams<Int>
-    ): LoadResult<Int, CityUiModel> =
-        try {
+    ): LoadResult<Int, CityUiModel> {
+        return try {
+            if (!networkManager.isInternetAvailable()) {
+                return LoadResult.Error(NetworkException())
+            }
+
             val page = params.key ?: 1
 
             val citiesResult = handleNetworkException {
@@ -42,6 +49,7 @@ internal class CitiesPagingSource(
         } catch (e: Exception) {
             LoadResult.Error(e)
         }
+    }
 
     override fun getRefreshKey(
         state: PagingState<Int, CityUiModel>

@@ -20,6 +20,7 @@ val CitiesModule = module {
 
     factory {
         CitiesPagerFactory(
+            networkManager = get(),
             repository = get(),
             cityUiConverter = get(),
         )

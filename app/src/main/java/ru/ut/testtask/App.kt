@@ -3,7 +3,7 @@ package ru.ut.testtask
 import android.app.Application
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
-import ru.ut.testtask.core.network.KtorModule
+import ru.ut.testtask.core.network.NetworkModule
 import ru.ut.testtask.feature.cities.impl.di.СitiesFeatureModule
 
 class App : Application() {
@@ -14,7 +14,7 @@ class App : Application() {
         startKoin {
             androidContext(this@App)
             modules(
-                KtorModule,
+                NetworkModule,
                 СitiesFeatureModule,
             )
         }
