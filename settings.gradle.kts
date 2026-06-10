@@ -24,4 +24,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "TestTask"
 include(":app")
- 
+include(":core:network")
+include(":core:ui")
+include(":feature:cities:api")
+include(":feature:cities:impl")
