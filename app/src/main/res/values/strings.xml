@@ -7,4 +7,11 @@
     <string name="something_wrong_title">Что то пошло не так</string>
     <string name="cities_empty_title">Города не найдены</string>
     <string name="cities_empty_description">Попробуйте изменить запрос</string>
+    <string name="search_city_info_title">Поиск информации о городе</string>
+    <string name="cities_list_title">Список городов</string>
+    <string name="city_info_title">Информация о городе</string>
+    <string name="city_label">Город</string>
+    <string name="country_label">Страна</string>
+    <string name="population_label">Население</string>
+    <string name="population_value_label">%1$s чел</string>
 </resources>

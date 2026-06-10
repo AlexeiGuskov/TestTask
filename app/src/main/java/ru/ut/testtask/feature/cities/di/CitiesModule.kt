@@ -1,6 +1,6 @@
 package ru.ut.testtask.feature.cities.di
 
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import ru.ut.testtask.feature.cities.data.converter.CitiesResultDtoConverter
 import ru.ut.testtask.feature.cities.data.converter.CityDtoConverter
@@ -16,11 +16,7 @@ import ru.ut.testtask.feature.cities.presentation.paging.CitiesPagerFactory
 
 val CitiesModule = module {
 
-    viewModel {
-        CitiesViewModel(
-            pagerFactory = get(),
-        )
-    }
+    viewModelOf(::CitiesViewModel)
 
     factory {
         CitiesPagerFactory(

@@ -1,4 +1,4 @@
-package ru.ut.testtask.feature.cities.presentation.component
+package ru.ut.testtask.feature.citydetail.presentation.component
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

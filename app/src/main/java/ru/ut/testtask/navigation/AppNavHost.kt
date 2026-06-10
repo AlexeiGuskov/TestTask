@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kotlinx.serialization.Serializable
 import ru.ut.testtask.feature.cities.presentation.CitiesScreen
+import ru.ut.testtask.feature.citydetail.presentation.CityDetailsScreen
 
 @Composable
 fun AppNavHost(
@@ -20,9 +21,24 @@ fun AppNavHost(
 
 
         composable<CitiesDestination> {
-
             CitiesScreen(
                 onCityClick = { city ->
+                    navController.navigate(
+                        CityDetailsDestination(
+                            id = city.id,
+                            name = city.name,
+                            country = city.country,
+                            population = city.population,
+                        )
+                    )
+                }
+            )
+        }
+
+        composable<CityDetailsDestination> {
+            CityDetailsScreen(
+                onBackClick = {
+                    navController.navigateUp()
                 }
             )
         }
@@ -31,3 +47,11 @@ fun AppNavHost(
 
 @Serializable
 data object CitiesDestination
+
+@Serializable
+data class CityDetailsDestination(
+    val id: Long,
+    val name: String,
+    val country: String,
+    val population: Long,
+)

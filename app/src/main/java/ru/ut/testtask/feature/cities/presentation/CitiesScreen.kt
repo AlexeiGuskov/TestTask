@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -61,7 +60,7 @@ fun CitiesScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CitiesScreenContent(
     state: CitiesUiState,
@@ -81,7 +80,7 @@ private fun CitiesScreenContent(
     Scaffold(
         topBar = {
             Text(
-                text = "Список городов",
+                text = stringResource(R.string.cities_list_title),
                 textAlign = TextAlign.Center,
                 style = AppTheme.typography.screenTitle,
                 modifier = Modifier
@@ -169,10 +168,7 @@ private fun ErrorScreen(
 ) {
     Column(
         modifier = Modifier
-            .padding(
-                horizontal = 16.dp,
-                vertical = 12.dp,
-            )
+            .padding(16.dp)
             .fillMaxSize(),
     ) {
         Column(
@@ -229,7 +225,7 @@ private fun FullScreenLoader() {
     ) {
         repeat(4) { index ->
             CityItemSkeleton(
-                isLong = index % 2 != 0,
+                isLongSkeleton = index % 2 != 0,
                 modifier = Modifier
                     .padding(
                         all = 16.dp,
@@ -332,7 +328,7 @@ fun PageLoader() {
     ) {
         repeat(2) {
             CityItemSkeleton(
-                isLong = it % 2 != 0,
+                isLongSkeleton = it % 2 != 0,
                 modifier = Modifier
                     .padding(
                         vertical = 16.dp,

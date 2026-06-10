@@ -19,7 +19,7 @@ import ru.ut.testtask.core.ui.theme.AppTheme
 
 @Composable
 internal fun CityItemSkeleton(
-    isLong: Boolean,
+    isLongSkeleton: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -37,7 +37,7 @@ internal fun CityItemSkeleton(
 
         Box(
             modifier = Modifier
-                .fillMaxWidth(if (isLong) 0.55f else 0.44f)
+                .fillMaxWidth(if (isLongSkeleton) 0.55f else 0.44f)
                 .height(22.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .shimmerEffect()

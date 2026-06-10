@@ -23,6 +23,7 @@ data class AppTypography(
     val button: TextStyle,
 
     val body: TextStyle,
+    val bodyRegular: TextStyle,
     val bodySecondary: TextStyle,
 
     val label: TextStyle,
@@ -66,6 +67,13 @@ fun getAppTypography(colors: AppColors) = AppTypography(
 
     body = TextStyle(
         fontWeight = FontWeight.Medium,
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
+        color = colors.textPrimary
+    ),
+
+    bodyRegular = TextStyle(
+        fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 22.sp,
         color = colors.textPrimary
