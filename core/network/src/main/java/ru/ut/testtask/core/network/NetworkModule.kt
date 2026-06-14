@@ -15,6 +15,7 @@ import kotlinx.serialization.json.Json
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import ru.ut.testtask.core.network.utils.NetworkManager
+import ru.ut.testtask.core.network.utils.NetworkMonitor
 
 @Suppress("MagicNumber")
 val NetworkModule = module {
@@ -51,5 +52,9 @@ val NetworkModule = module {
         NetworkManager(
             context = androidContext(),
         )
+    }
+
+    single<NetworkMonitor> {
+        get<NetworkManager>()
     }
 }

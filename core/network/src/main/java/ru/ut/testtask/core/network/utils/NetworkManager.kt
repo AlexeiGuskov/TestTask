@@ -4,12 +4,16 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 
+interface NetworkMonitor {
+    fun isInternetAvailable(): Boolean
+}
+
 class NetworkManager(
     private val context: Context,
-) {
+) : NetworkMonitor {
 
     @Suppress("MissingPermission", "ReturnCount")
-    fun isInternetAvailable(): Boolean {
+    override fun isInternetAvailable(): Boolean {
         // Получаем системный сервис ConnectivityManager
         val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
             ?: return false

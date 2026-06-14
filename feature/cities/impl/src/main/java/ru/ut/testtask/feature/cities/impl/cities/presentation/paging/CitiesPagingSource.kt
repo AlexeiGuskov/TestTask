@@ -4,14 +4,14 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import kotlin.coroutines.cancellation.CancellationException
 import ru.ut.testtask.core.network.utils.NetworkException
-import ru.ut.testtask.core.network.utils.NetworkManager
+import ru.ut.testtask.core.network.utils.NetworkMonitor
 import ru.ut.testtask.core.network.utils.handleNetworkException
 import ru.ut.testtask.feature.cities.impl.cities.domain.repository.CitiesRepository
 import ru.ut.testtask.feature.cities.impl.cities.presentation.converter.CityUiConverter
 import ru.ut.testtask.feature.cities.impl.cities.presentation.model.CityUiModel
 
 internal class CitiesPagingSource(
-    private val networkManager: NetworkManager,
+    private val networkManager: NetworkMonitor,
     private val repository: CitiesRepository,
     private val cityUiConverter: CityUiConverter,
     private val query: String

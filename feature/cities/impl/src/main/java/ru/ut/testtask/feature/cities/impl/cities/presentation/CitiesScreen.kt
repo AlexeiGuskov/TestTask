@@ -62,7 +62,7 @@ fun CitiesScreen(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CitiesScreenContent(
+internal fun CitiesScreenContent(
     state: CitiesUiState,
     cities: LazyPagingItems<CityUiModel>,
     onQueryChanged: (String) -> Unit,
