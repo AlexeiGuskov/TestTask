@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import org.orbitmvi.orbit.Container
 import org.orbitmvi.orbit.ContainerHost
+import org.orbitmvi.orbit.blockingIntent
 import org.orbitmvi.orbit.viewmodel.container
 import ru.ut.testtask.feature.cities.impl.cities.presentation.model.CitiesUiState
 import ru.ut.testtask.feature.cities.impl.cities.presentation.paging.CitiesPagerFactory
@@ -31,7 +32,7 @@ internal class CitiesViewModel(
 
     fun onQueryChanged(
         value: String
-    ) = intent {
+    ) = blockingIntent {
         reduce {
             state.copy(
                 query = value

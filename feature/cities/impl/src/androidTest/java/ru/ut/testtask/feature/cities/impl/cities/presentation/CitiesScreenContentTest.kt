@@ -2,6 +2,12 @@ package ru.ut.testtask.feature.cities.impl.cities.presentation
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -89,6 +95,32 @@ class CitiesScreenContentTest {
     }
 
     @Test
+    fun contentState_preservesLongCharacterByCharacterSearchInput() {
+        val queries = mutableListOf<String>()
+        val input = "SamaraKazanMoscowSaintPetersburgNovosibirskYekaterinburg"
+
+        setContentWithMutableQuery(
+            pagingData = PagingData.from(
+                data = listOf(CityUiModel(1L, "Самара", "Россия", 1_136_709L)),
+                sourceLoadStates = loadStates(
+                    refresh = LoadState.NotLoading(endOfPaginationReached = true),
+                ),
+            ),
+            onQueryChanged = queries::add,
+        )
+
+        composeRule.waitUntilTextExists("Самара, Россия")
+        input.forEachIndexed { index, char ->
+            val prefix = input.take(index + 1)
+
+            composeRule.onNode(hasSetTextAction()).performTextInput(char.toString())
+
+            assertEquals(prefix, queries.last())
+            composeRule.onNode(hasSetTextAction()).assertTextEquals(prefix)
+        }
+    }
+
+    @Test
     fun networkErrorState_hidesSearchAndShowsRetry() {
         setContent(
             state = CitiesUiState(),
@@ -116,6 +148,28 @@ class CitiesScreenContentTest {
                     state = state,
                     pagingData = pagingData,
                     onQueryChanged = onQueryChanged,
+                    onCityClick = onCityClick,
+                )
+            }
+        }
+    }
+
+    private fun setContentWithMutableQuery(
+        pagingData: PagingData<CityUiModel>,
+        onQueryChanged: (String) -> Unit,
+        onCityClick: (CityUiModel) -> Unit = {},
+    ) {
+        composeRule.setContent {
+            var state by remember { mutableStateOf(CitiesUiState()) }
+
+            AppTheme {
+                TestCitiesContent(
+                    state = state,
+                    pagingData = pagingData,
+                    onQueryChanged = { query ->
+                        onQueryChanged(query)
+                        state = state.copy(query = query)
+                    },
                     onCityClick = onCityClick,
                 )
             }
