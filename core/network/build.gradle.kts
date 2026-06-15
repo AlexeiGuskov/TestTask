@@ -30,4 +30,8 @@ dependencies {
 
     // DI
     implementation(libs.koin.android)
+
+    // Testing
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
